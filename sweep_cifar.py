@@ -90,12 +90,15 @@ def main():
                 jobs += [(tag, kw, lrs[0] * r, lrs[1] * r, s, r) for r in args.rhos for s in args.seeds]
     jobs = [j if len(j) == 6 else (*j, None) for j in jobs]
 
+    # ViT keeps the original run-dir layout; other archs get a subfolder so their logs don't overwrite it
+    arch = overrides.get("arch", CifarConfig.arch)
+    run_root = f"runs/cifar_{args.mode}" + ("" if arch == "vit" else f"/{arch}")
     for tag, kw, m, b, seed, rho in jobs:
         if (tag, m, b, seed) in seen:
             continue
         cfg = CifarConfig(**{**overrides, **kw, "matrix_lr": m, "base_lr": b, "seed": seed,
                              "cstar_every": cstar_every, "freon_impl": args.freon_impl,
-                             "out_dir": f"runs/cifar_{args.mode}/{tag.replace(':', '_')}_m{m:g}_b{b:g}_s{seed}"})
+                             "out_dir": f"{run_root}/{tag.replace(':', '_')}_m{m:g}_b{b:g}_s{seed}"})
         res = run(cfg, verbose=False)
         row = {"mode": args.mode, "tag": tag, "arch": cfg.arch, "matrix_lr": m, "base_lr": b, "seed": seed, "rho": rho,
                "c": cfg.c if cfg.optimizer == "freon" else None,
