@@ -1,0 +1,40 @@
+{
+ "seed": 1,
+ "test": 0.8236910148674854,
+ "val": 0.821028178971821,
+ "time": 133.0609162339997,
+ "best_step": 3510,
+ "config": {
+  "batch_size": 512,
+  "n_epochs": -1,
+  "patience": 16,
+  "gradient_clipping_norm": 1.0,
+  "data": {
+   "path": "data/otto",
+   "cache": true
+  },
+  "model": {
+   "type": "mlp",
+   "backbone": {
+    "n_blocks": 3,
+    "d_block": 1008,
+    "dropout": 0.0
+   }
+  },
+  "optimizer": {
+   "lr": 0.00017624316958850982,
+   "weight_decay": 0.19717847097574276,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "eps": 1e-08,
+   "type": "Muon",
+   "muon": {
+    "lr": 0.0002715709581829625
+   }
+  }
+ },
+ "torch": "2.7.1+cu126",
+ "gpu": "Tesla T4"
+}

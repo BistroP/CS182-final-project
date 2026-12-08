@@ -1,0 +1,26 @@
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+DEVICE Tesla T4 torch 2.14.1+cu130
+RESULT {"gpu": "Tesla T4", "k": 512, "map": "newton-schulz (Muon)", "ms": 2.84, "err_vs_damped_exact": null}
+RESULT {"gpu": "Tesla T4", "k": 512, "map": "paper 5-step QR", "ms": 25.06, "err_vs_damped_exact": 0.01918537395690874}
+RESULT {"gpu": "Tesla T4", "k": 512, "map": "fast (3 steps, Cholesky)", "ms": 9.18, "err_vs_damped_exact": 0.013115612427614845}
+RESULT {"gpu": "Tesla T4", "k": 512, "map": "fast, QR only", "ms": 13.95, "err_vs_damped_exact": 0.01312974174936064}
+RESULT {"gpu": "Tesla T4", "k": 512, "map": "exact float64 eigh", "ms": 23.69, "err_vs_damped_exact": null}
+RESULT {"gpu": "Tesla T4", "k": 864, "map": "newton-schulz (Muon)", "ms": 6.62, "err_vs_damped_exact": null}
+RESULT {"gpu": "Tesla T4", "k": 864, "map": "paper 5-step QR", "ms": 50.99, "err_vs_damped_exact": 0.015448324032806873}
+RESULT {"gpu": "Tesla T4", "k": 864, "map": "fast (3 steps, Cholesky)", "ms": 23.3, "err_vs_damped_exact": 0.007325012247393742}
+RESULT {"gpu": "Tesla T4", "k": 864, "map": "fast, QR only", "ms": 33.63, "err_vs_damped_exact": 0.007324963913489451}
+RESULT {"gpu": "Tesla T4", "k": 864, "map": "exact float64 eigh", "ms": 65.4, "err_vs_damped_exact": null}
+RESULT {"gpu": "Tesla T4", "k": 992, "map": "newton-schulz (Muon)", "ms": 10.16, "err_vs_damped_exact": null}
+RESULT {"gpu": "Tesla T4", "k": 992, "map": "paper 5-step QR", "ms": 68.07, "err_vs_damped_exact": 0.015119775729224221}
+RESULT {"gpu": "Tesla T4", "k": 992, "map": "fast (3 steps, Cholesky)", "ms": 31.87, "err_vs_damped_exact": 0.005966106074839207}
+RESULT {"gpu": "Tesla T4", "k": 992, "map": "fast, QR only", "ms": 44.27, "err_vs_damped_exact": 0.005966132862626604}
+RESULT {"gpu": "Tesla T4", "k": 992, "map": "exact float64 eigh", "ms": 88.29, "err_vs_damped_exact": null}
+PIECE {"gpu": "Tesla T4", "piece": "qr 2k x k reduced", "ms": 9.08}
+PIECE {"gpu": "Tesla T4", "piece": "qr 2k x k, R only", "ms": 7.49}
+PIECE {"gpu": "Tesla T4", "piece": "matmul k x k", "ms": 0.33}
+PIECE {"gpu": "Tesla T4", "piece": "cholesky", "ms": 1.52}
+PIECE {"gpu": "Tesla T4", "piece": "cholesky + inverse", "ms": 3.27}

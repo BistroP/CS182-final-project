@@ -1,0 +1,397 @@
+{
+ "env": {
+  "torch": "2.7.1+cu126",
+  "gpu": "Tesla T4"
+ },
+ "reproduction": [
+  {
+   "optim": "muon",
+   "dataset": "churn",
+   "seed": 0,
+   "ours": 0.857,
+   "theirs": 0.856,
+   "our_time": 4.089910352000004,
+   "their_time": 3.0626381216570735,
+   "wall": 5.474929094314575,
+   "our_best_step": 500,
+   "their_best_step": 500
+  },
+  {
+   "optim": "muon",
+   "dataset": "churn",
+   "seed": 1,
+   "ours": 0.8585,
+   "theirs": 0.855,
+   "our_time": 4.501620040999995,
+   "their_time": 2.6096607288345695,
+   "wall": 4.56889271736145,
+   "our_best_step": 550,
+   "their_best_step": 375
+  },
+  {
+   "optim": "muon",
+   "dataset": "churn",
+   "seed": 2,
+   "ours": 0.8595,
+   "theirs": 0.856,
+   "our_time": 4.112121658999996,
+   "their_time": 3.94079134427011,
+   "wall": 4.166826486587524,
+   "our_best_step": 550,
+   "their_best_step": 775
+  },
+  {
+   "optim": "muon",
+   "dataset": "churn",
+   "seed": 3,
+   "ours": 0.861,
+   "theirs": 0.8595,
+   "our_time": 3.863151863000013,
+   "their_time": 3.285528676584363,
+   "wall": 3.911846399307251,
+   "our_best_step": 525,
+   "their_best_step": 575
+  },
+  {
+   "optim": "muon",
+   "dataset": "churn",
+   "seed": 4,
+   "ours": 0.861,
+   "theirs": 0.86,
+   "our_time": 3.1817903599999795,
+   "their_time": 2.1018407698720694,
+   "wall": 3.243635654449463,
+   "our_best_step": 325,
+   "their_best_step": 225
+  },
+  {
+   "optim": "adamw",
+   "dataset": "churn",
+   "seed": 0,
+   "ours": 0.8575,
+   "theirs": 0.857,
+   "our_time": 5.524560419000011,
+   "their_time": 4.301570636918768,
+   "wall": 5.584544658660889,
+   "our_best_step": 950,
+   "their_best_step": 950
+  },
+  {
+   "optim": "adamw",
+   "dataset": "churn",
+   "seed": 1,
+   "ours": 0.8605,
+   "theirs": 0.861,
+   "our_time": 3.42796539699998,
+   "their_time": 2.872313480009325,
+   "wall": 3.481558084487915,
+   "our_best_step": 500,
+   "their_best_step": 500
+  },
+  {
+   "optim": "adamw",
+   "dataset": "churn",
+   "seed": 2,
+   "ours": 0.8615,
+   "theirs": 0.859,
+   "our_time": 6.48766966300002,
+   "their_time": 4.917698393925093,
+   "wall": 6.541687965393066,
+   "our_best_step": 1175,
+   "their_best_step": 1175
+  },
+  {
+   "optim": "adamw",
+   "dataset": "churn",
+   "seed": 3,
+   "ours": 0.862,
+   "theirs": 0.862,
+   "our_time": 4.114346425000008,
+   "their_time": 3.039905762998387,
+   "wall": 4.17011570930481,
+   "our_best_step": 675,
+   "their_best_step": 675
+  },
+  {
+   "optim": "adamw",
+   "dataset": "churn",
+   "seed": 4,
+   "ours": 0.8595,
+   "theirs": 0.858,
+   "our_time": 6.7190264710000065,
+   "their_time": 3.349864415009506,
+   "wall": 6.788863897323608,
+   "our_best_step": 1300,
+   "their_best_step": 800
+  },
+  {
+   "optim": "sgd",
+   "dataset": "churn",
+   "seed": 0,
+   "ours": 0.8575,
+   "theirs": 0.857,
+   "our_time": 12.006238067000027,
+   "their_time": 8.48919106228277,
+   "wall": 12.08329725265503,
+   "our_best_step": 2825,
+   "their_best_step": 2825
+  },
+  {
+   "optim": "sgd",
+   "dataset": "churn",
+   "seed": 1,
+   "ours": 0.85,
+   "theirs": 0.85,
+   "our_time": 6.833561416000009,
+   "their_time": 4.700249711051583,
+   "wall": 6.892118215560913,
+   "our_best_step": 1400,
+   "their_best_step": 1400
+  },
+  {
+   "optim": "sgd",
+   "dataset": "churn",
+   "seed": 2,
+   "ours": 0.8515,
+   "theirs": 0.8515,
+   "our_time": 9.162168000000008,
+   "their_time": 6.337572735734284,
+   "wall": 9.214706659317017,
+   "our_best_step": 1975,
+   "their_best_step": 1975
+  },
+  {
+   "optim": "sgd",
+   "dataset": "churn",
+   "seed": 3,
+   "ours": 0.8525,
+   "theirs": 0.8525,
+   "our_time": 9.626854074999983,
+   "their_time": 6.542382926680148,
+   "wall": 9.700798273086548,
+   "our_best_step": 2175,
+   "their_best_step": 2175
+  },
+  {
+   "optim": "sgd",
+   "dataset": "churn",
+   "seed": 4,
+   "ours": 0.853,
+   "theirs": 0.853,
+   "our_time": 7.19525887399999,
+   "their_time": 4.96766964206472,
+   "wall": 7.249829292297363,
+   "our_best_step": 1525,
+   "their_best_step": 1525
+  },
+  {
+   "optim": "muon",
+   "dataset": "adult",
+   "seed": 0,
+   "ours": 0.8574411891161476,
+   "theirs": 0.8570112400958172,
+   "our_time": 258.9440921209999,
+   "their_time": 70.21469268389046,
+   "wall": 259.09450674057007,
+   "our_best_step": 8466,
+   "their_best_step": 8466
+  },
+  {
+   "optim": "muon",
+   "dataset": "higgs-small",
+   "seed": 0,
+   "ours": 0.7242733299337073,
+   "theirs": 0.7271800101988781,
+   "our_time": 80.57625615099994,
+   "their_time": 56.49863082356751,
+   "wall": 80.74735498428345,
+   "our_best_step": 4305,
+   "their_best_step": 11070
+  }
+ ],
+ "smoke": [
+  {
+   "method": "freon:2/3",
+   "test": 0.854,
+   "time": 4.655266027999971,
+   "best_step": 500
+  },
+  {
+   "method": "kaon",
+   "test": 0.8555,
+   "time": 4.160470593000014,
+   "best_step": 500
+  }
+ ],
+ "cost": [
+  {
+   "dataset": "churn",
+   "method": "sgd",
+   "ms_per_step": 2.0716047286987305,
+   "blocks": 1,
+   "width": 688
+  },
+  {
+   "dataset": "churn",
+   "method": "adamw",
+   "ms_per_step": 2.397792339324951,
+   "blocks": 1,
+   "width": 688
+  },
+  {
+   "dataset": "churn",
+   "method": "muon",
+   "ms_per_step": 3.1292104721069336,
+   "blocks": 1,
+   "width": 688
+  },
+  {
+   "dataset": "churn",
+   "method": "kaon",
+   "ms_per_step": 3.121798038482666,
+   "blocks": 1,
+   "width": 688
+  },
+  {
+   "dataset": "churn",
+   "method": "freon eigh",
+   "ms_per_step": 3.945000966389974,
+   "blocks": 1,
+   "width": 688
+  },
+  {
+   "dataset": "churn",
+   "method": "freon svd",
+   "ms_per_step": 4.030799865722656,
+   "blocks": 1,
+   "width": 688
+  },
+  {
+   "dataset": "adult",
+   "method": "sgd",
+   "ms_per_step": 2.759580612182617,
+   "blocks": 4,
+   "width": 864
+  },
+  {
+   "dataset": "adult",
+   "method": "adamw",
+   "ms_per_step": 2.969233989715576,
+   "blocks": 4,
+   "width": 864
+  },
+  {
+   "dataset": "adult",
+   "method": "muon",
+   "ms_per_step": 22.33847141265869,
+   "blocks": 4,
+   "width": 864
+  },
+  {
+   "dataset": "adult",
+   "method": "kaon",
+   "ms_per_step": 17.32814311981201,
+   "blocks": 4,
+   "width": 864
+  },
+  {
+   "dataset": "adult",
+   "method": "freon eigh",
+   "ms_per_step": 214.10533587137857,
+   "blocks": 4,
+   "width": 864
+  },
+  {
+   "dataset": "adult",
+   "method": "freon svd",
+   "ms_per_step": 431.1802387237549,
+   "blocks": 4,
+   "width": 864
+  },
+  {
+   "dataset": "higgs-small",
+   "method": "sgd",
+   "ms_per_step": 2.619338035583496,
+   "blocks": 2,
+   "width": 960
+  },
+  {
+   "dataset": "higgs-small",
+   "method": "adamw",
+   "ms_per_step": 3.0264854431152344,
+   "blocks": 2,
+   "width": 960
+  },
+  {
+   "dataset": "higgs-small",
+   "method": "muon",
+   "ms_per_step": 10.780191421508789,
+   "blocks": 2,
+   "width": 960
+  },
+  {
+   "dataset": "higgs-small",
+   "method": "kaon",
+   "ms_per_step": 8.4293794631958,
+   "blocks": 2,
+   "width": 960
+  },
+  {
+   "dataset": "higgs-small",
+   "method": "freon eigh",
+   "ms_per_step": 85.51117579142253,
+   "blocks": 2,
+   "width": 960
+  },
+  {
+   "dataset": "higgs-small",
+   "method": "freon svd",
+   "ms_per_step": 149.49939250946045,
+   "blocks": 2,
+   "width": 960
+  },
+  {
+   "dataset": "otto",
+   "method": "sgd",
+   "ms_per_step": 2.3740386962890625,
+   "blocks": 3,
+   "width": 992
+  },
+  {
+   "dataset": "otto",
+   "method": "adamw",
+   "ms_per_step": 2.6189112663269043,
+   "blocks": 3,
+   "width": 992
+  },
+  {
+   "dataset": "otto",
+   "method": "muon",
+   "ms_per_step": 23.692128658294678,
+   "blocks": 3,
+   "width": 992
+  },
+  {
+   "dataset": "otto",
+   "method": "kaon",
+   "ms_per_step": 21.128334999084473,
+   "blocks": 3,
+   "width": 992
+  },
+  {
+   "dataset": "otto",
+   "method": "freon eigh",
+   "ms_per_step": 195.6373929977417,
+   "blocks": 3,
+   "width": 992
+  },
+  {
+   "dataset": "otto",
+   "method": "freon svd",
+   "ms_per_step": 356.99713230133057,
+   "blocks": 3,
+   "width": 992
+  }
+ ],
+ "errors": []
+}

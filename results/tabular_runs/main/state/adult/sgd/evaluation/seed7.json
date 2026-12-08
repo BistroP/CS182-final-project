@@ -1,0 +1,37 @@
+{
+ "seed": 7,
+ "test": 0.856704133652724,
+ "val": 0.8545984953170582,
+ "time": 20.24440257399999,
+ "best_step": 3468,
+ "config": {
+  "batch_size": 256,
+  "n_epochs": -1,
+  "patience": 16,
+  "gradient_clipping_norm": 1.0,
+  "data": {
+   "path": "data/adult",
+   "num_policy": "noisy-quantile",
+   "bin_policy": "convert-to-cat",
+   "cat_policy": "ordinal",
+   "cache": true
+  },
+  "model": {
+   "type": "mlp",
+   "backbone": {
+    "n_blocks": 5,
+    "d_block": 688,
+    "dropout": 0.0
+   }
+  },
+  "optimizer": {
+   "type": "SGD",
+   "momentum": 0.9,
+   "dampening": 0.9,
+   "lr": 0.06505485818322876,
+   "weight_decay": 0.005001280085956147
+  }
+ },
+ "torch": "2.7.1+cu126",
+ "gpu": "Tesla T4"
+}

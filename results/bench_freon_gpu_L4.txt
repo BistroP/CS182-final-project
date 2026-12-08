@@ -1,0 +1,26 @@
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+DEVICE NVIDIA L4 torch 2.14.1+cu130
+RESULT {"gpu": "NVIDIA L4", "k": 512, "map": "newton-schulz (Muon)", "ms": 0.67, "err_vs_damped_exact": null}
+RESULT {"gpu": "NVIDIA L4", "k": 512, "map": "paper 5-step QR", "ms": 15.45, "err_vs_damped_exact": 0.017776432501335374}
+RESULT {"gpu": "NVIDIA L4", "k": 512, "map": "fast (3 steps, Cholesky)", "ms": 6.7, "err_vs_damped_exact": 0.010967014883879755}
+RESULT {"gpu": "NVIDIA L4", "k": 512, "map": "fast, QR only", "ms": 10.17, "err_vs_damped_exact": 0.010967324546028232}
+RESULT {"gpu": "NVIDIA L4", "k": 512, "map": "exact float64 eigh", "ms": 16.81, "err_vs_damped_exact": null}
+RESULT {"gpu": "NVIDIA L4", "k": 864, "map": "newton-schulz (Muon)", "ms": 0.66, "err_vs_damped_exact": null}
+RESULT {"gpu": "NVIDIA L4", "k": 864, "map": "paper 5-step QR", "ms": 32.89, "err_vs_damped_exact": 0.0160049359863948}
+RESULT {"gpu": "NVIDIA L4", "k": 864, "map": "fast (3 steps, Cholesky)", "ms": 14.06, "err_vs_damped_exact": 0.008424921948198568}
+RESULT {"gpu": "NVIDIA L4", "k": 864, "map": "fast, QR only", "ms": 21.62, "err_vs_damped_exact": 0.008432424881533947}
+RESULT {"gpu": "NVIDIA L4", "k": 864, "map": "exact float64 eigh", "ms": 38.52, "err_vs_damped_exact": null}
+RESULT {"gpu": "NVIDIA L4", "k": 992, "map": "newton-schulz (Muon)", "ms": 0.75, "err_vs_damped_exact": null}
+RESULT {"gpu": "NVIDIA L4", "k": 992, "map": "paper 5-step QR", "ms": 40.59, "err_vs_damped_exact": 0.015238055854841087}
+RESULT {"gpu": "NVIDIA L4", "k": 992, "map": "fast (3 steps, Cholesky)", "ms": 17.72, "err_vs_damped_exact": 0.006274570725664607}
+RESULT {"gpu": "NVIDIA L4", "k": 992, "map": "fast, QR only", "ms": 26.64, "err_vs_damped_exact": 0.006274936585620245}
+RESULT {"gpu": "NVIDIA L4", "k": 992, "map": "exact float64 eigh", "ms": 52.44, "err_vs_damped_exact": null}
+PIECE {"gpu": "NVIDIA L4", "piece": "qr 2k x k reduced", "ms": 6.13}
+PIECE {"gpu": "NVIDIA L4", "piece": "qr 2k x k, R only", "ms": 5.13}
+PIECE {"gpu": "NVIDIA L4", "piece": "matmul k x k", "ms": 0.16}
+PIECE {"gpu": "NVIDIA L4", "piece": "cholesky", "ms": 0.77}
+PIECE {"gpu": "NVIDIA L4", "piece": "cholesky + inverse", "ms": 1.75}
