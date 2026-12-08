@@ -56,7 +56,16 @@ def build_optimizers(model, args):
             )
         ]
 
-    kwargs = {"c": args.freon_c} if args.optimizer == "freon" else {}
+    kwargs = {}
+
+    if args.optimizer == "freon":
+        kwargs["c"] = args.freon_c
+
+    elif args.optimizer == "truncsgd":
+        if not 0 <= args.trunc_frac < 1:
+            raise ValueError("trunc-frac must be in [0, 1)")
+
+        kwargs["frac"] = args.trunc_frac
 
     spectral = SpectralOptimizer(
         matrices,
@@ -321,7 +330,7 @@ if __name__ == "__main__":
     parser.add_argument("--run-dir", required=True)
     parser.add_argument(
         "--optimizer",
-        choices=["muon", "kaon", "freon", "adamw"],
+        choices=["muon", "kaon", "freon", "adamw", "sgd", "truncsgd",],
         required=True,
     )
     parser.add_argument("--epochs", type=int, default=10)
@@ -333,5 +342,9 @@ if __name__ == "__main__":
     parser.add_argument("--weight-decay", type=float, default=0.0)
     parser.add_argument("--temperature", type=float, default=0.07)
     parser.add_argument("--freon-c", type=float, default=2 / 3)
-
+    parser.add_argument(
+        "--trunc-frac",
+        type=float,
+        default=0.05,
+    )
     main(parser.parse_args())
