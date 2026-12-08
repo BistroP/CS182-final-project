@@ -4,6 +4,8 @@
 import argparse
 import csv
 import json
+import os
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -34,7 +36,7 @@ def read_result(run_dir):
     with path.open(newline="") as f:
         rows = list(csv.DictReader(f))
 
-    if len(rows) != EPOCHS:
+    if [int(row["epoch"]) for row in rows] != list(range(1, EPOCHS + 1)):
         return None
 
     best = max(
@@ -61,6 +63,17 @@ def run_experiment(args, method, lr, seed):
     existing = read_result(run_dir)
 
     if existing is not None:
+        config = json.loads((run_dir / "config.json").read_text())
+        expected = dict(optimizer=method, lr=lr, seed=seed,
+                        epochs=EPOCHS, batch_size=BATCH_SIZE,
+                        train=str(args.train), val=str(args.val),
+                        momentum=0.95, bias_lr=0.001,
+                        temperature=0.07, weight_decay=0.0)
+        if method == "freon":
+            expected["freon_c"] = args.freon_c
+        for key, value in expected.items():
+            if config.get(key) != value:
+                raise RuntimeError(f"Config mismatch: {run_dir}: {key}")
         print(f"SKIPPING completed: {method}, lr={lr}, seed={seed}",
               flush=True)
         return existing
@@ -75,7 +88,13 @@ def run_experiment(args, method, lr, seed):
         "--batch-size", str(BATCH_SIZE),
         "--lr", str(lr),
         "--seed", str(seed),
+        "--momentum", "0.95",
+        "--bias-lr", "0.001",
+        "--temperature", "0.07",
+        "--weight-decay", "0.0",
     ]
+    if method == "freon":
+        command.extend(["--freon-c", str(args.freon_c)])
 
     print(
         f"\nRUNNING: {method} | LR={lr} | seed={seed}",
@@ -91,6 +110,7 @@ def run_experiment(args, method, lr, seed):
             stderr=subprocess.STDOUT,
             text=True,
             bufsize=1,
+            env={**os.environ, "CUBLAS_WORKSPACE_CONFIG": ":4096:8"},
         )
 
         for line in process.stdout:
@@ -128,7 +148,7 @@ def write_csv(path, rows):
 def coarse_sweep(args):
     rows = []
 
-    for method in METHODS:
+    for method in args.methods:
         for lr in LEARNING_RATES:
             result = run_experiment(args, method, lr, seed=42)
 
@@ -143,7 +163,7 @@ def coarse_sweep(args):
 
     top_two = {}
 
-    for method in METHODS:
+    for method in args.methods:
         candidates = [
             row for row in rows if row["optimizer"] == method
         ]
@@ -154,7 +174,7 @@ def coarse_sweep(args):
         )
 
         top_two[method] = [
-            row["lr"] for row in candidates[:2]
+            row["lr"] for row in candidates[:args.confirm_top]
         ]
 
         print(f"{method}: selected {top_two[method]}", flush=True)
@@ -177,7 +197,7 @@ def confirm_sweep(args):
     top_two = json.loads(selection_path.read_text())
     rows = []
 
-    for method in METHODS:
+    for method in args.methods:
         for lr in top_two[method]:
             for seed in (42, 43, 44):
                 result = run_experiment(args, method, lr, seed)
@@ -194,7 +214,7 @@ def confirm_sweep(args):
     summary = []
     selected = {}
 
-    for method in METHODS:
+    for method in args.methods:
         candidates = []
 
         for lr in top_two[method]:
@@ -250,9 +270,26 @@ def main():
         default="all",
     )
 
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
+    parser.add_argument("--freon-c", type=float, default=2 / 3)
+    parser.add_argument("--confirm-top", type=int, choices=(2, 4), default=2)
     args = parser.parse_args()
 
     args.output.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "methods": args.methods, "freon_c": args.freon_c,
+        "confirm_top": args.confirm_top,
+        "data_hashes": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.train, args.val)},
+    }
+    manifest_path = args.output / "sweep_manifest.json"
+    if manifest_path.exists():
+        if json.loads(manifest_path.read_text()) != manifest:
+            raise RuntimeError("Sweep manifest mismatch; use a new output directory")
+    elif list(args.output.rglob("metrics.csv")):
+        raise RuntimeError("Existing runs without manifest; use a new output directory")
+    else:
+        manifest_path.write_text(json.dumps(manifest, indent=2))
 
     if args.stage in ("coarse", "all"):
         coarse_sweep(args)
